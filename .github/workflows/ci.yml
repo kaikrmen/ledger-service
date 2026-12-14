@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Formatting
+        run: ./mvnw -B spotless:check
+      - name: Compile with warnings as errors, and test on H2
+        run: ./mvnw -B verify
+      - name: Known vulnerabilities
+        run: ./scripts/check-vulnerabilities.sh
+
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18.7-alpine3.25@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58
+        env:
+          POSTGRES_PASSWORD: ci-owner-password
+          POSTGRES_DB: ledger
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: ./mvnw -B -DskipTests package
+      - name: Migrate as the owner
+        run: java -jar target/ledger-service.jar
+        env:
+          SPRING_PROFILES_ACTIVE: migrate
+          MIGRATION_DATABASE_URL: postgresql://postgres:ci-owner-password@127.0.0.1:5432/ledger
+          APP_DB_PASSWORD: ci-restricted-password
+      - name: Test as the restricted role
+        run: ./mvnw -B test
+        env:
+          LEDGER_TEST_DATABASE_URL: postgresql://ledger_app:ci-restricted-password@127.0.0.1:5432/ledger
+
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag ledger-service .
+      - name: The image refuses to start without its secrets
+        run: |
+          if docker run --rm ledger-service > start.log 2>&1; then exit 1; fi
+          grep -q 'Refusing to start: DATABASE_URL is missing' start.log
+      - name: The image serves the demo within 512 MB
+        run: |
+          docker run --detach --name ledger --memory 512m --publish 8080:8080 --env SPRING_PROFILES_ACTIVE=demo ledger-service
+          curl --fail --silent --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/actuator/health
+          docker stats --no-stream ledger
+          docker logs ledger | grep 'Started LedgerApplication'
