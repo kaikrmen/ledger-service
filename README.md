@@ -6,7 +6,54 @@ A double-entry ledger API. It moves money between accounts, never loses a cent, 
 
 This is a personal portfolio project by Carmen Cecilia Leon. It is small on purpose, so that every part can be read in one sitting.
 
-![The public page: proof, accounts and transfers](docs/page.png)
+![The public page: a market where a scale weighs the accounts against each other](docs/page.png)
+
+## In five minutes
+
+**What it is.** A program that keeps the books for other programs. An app tells it "move 124 euros from Ana to the potter", and it writes that down so that the money can never be counted twice, get lost or be changed later. Accountants have kept books this way for centuries. It is called double entry: whatever leaves one account arrives in another, so everything together always adds up to zero.
+
+**What it is good for.**
+
+- A marketplace that takes money from a buyer, pays the seller and keeps a fee, all in one step.
+- An app with a wallet or points, where a nervous customer may press "Pay" three times and must be charged once.
+- Any team that has to answer "why is this balance 41.70?" and show every movement behind it.
+
+**Try the live page (one minute).**
+
+1. Open https://ledger-service-kl.vercel.app. If the scale is asleep, give it about five seconds.
+2. Scroll to **The book** and press "Sale 1041". The buyer's 124.00 lands on one pan, the seller's 111.60 and the market's 12.40 on the other, and the scale comes back to level.
+3. Press "Reversal: Sale 1043". The same sale plays backwards and the money goes home.
+4. Check it yourself: every line adds up to 0.00 across, and every column adds up to the balance at the bottom.
+
+**Run it and send a first request.** You need Java 21 and nothing else.
+
+```bash
+git clone https://github.com/kaikrmen/ledger-service.git
+cd ledger-service
+./mvnw spring-boot:run
+```
+
+The page is at http://localhost:8080. The console prints three keys. Copy the one called `read` and, in a second terminal, ask for the accounts:
+
+```bash
+curl http://localhost:8080/api/v1/accounts -H "Authorization: Bearer PASTE_THE_READ_KEY"
+```
+
+You get the same stalls as on the page, as data. To move money, continue with [The API](#the-api).
+
+### En español
+
+**Qué es.** Un programa que lleva las cuentas de otros programas. Una aplicación le dice "pasa 124 euros de Ana a la alfarera" y él lo anota de forma que ese dinero no se pueda contar dos veces, perder ni cambiar después. Es la partida doble de toda la vida: lo que sale de una cuenta llega a otra, así que la suma de todo siempre es cero.
+
+**Para qué sirve.**
+
+- Una tienda en línea que cobra al cliente, le paga a quien vende y se queda con una comisión, todo en un solo paso.
+- Una aplicación con saldo o puntos, donde alguien con prisa puede tocar "Pagar" tres veces y hay que cobrarle una sola.
+- Cualquier equipo que tenga que explicar por qué un saldo es de 41.70 y mostrar cada movimiento.
+
+**Pruébalo en un minuto.** Abre https://ledger-service-kl.vercel.app/?lang=es. Si la balanza está dormida, espera unos cinco segundos. Baja hasta **El libro** y elige "Sale 1041": lo que paga el cliente cae en un platillo, lo que reciben la vendedora y el mercado cae en el otro, y la balanza vuelve a quedar nivelada. Después elige "Reversal: Sale 1043" y mira cómo la misma venta se deshace.
+
+**Úsalo en tu computadora.** Solo necesitas Java 21. Ejecuta los tres comandos de arriba y abre http://localhost:8080. La consola muestra tres claves: copia la que dice `read` y úsala en el comando `curl` para pedir las cuentas.
 
 ## The problem
 
@@ -19,17 +66,16 @@ This service follows the rule that bookkeepers have used for centuries: money on
 - A mistake is corrected by a reversal, and both stay visible.
 - Other systems hear about each transfer, even if the service stops at the worst moment.
 
-## Try it
+## The page
 
-You need Java 21. The Maven wrapper does the rest.
+The market is drawn in cut paper: SVG made for this project, with no images and no libraries. It is also an honest view of the data.
 
-```bash
-git clone https://github.com/kaikrmen/ledger-service.git
-cd ledger-service
-./mvnw spring-boot:run
-```
+- **The scale** weighs the accounts against each other. What some are short of is what the others hold. It only smiles when the sum is zero, and if the books were wrong it would stay tilted and say so.
+- **The book** puts transfers down and accounts across, so anyone can check the sums in both directions.
+- **The movement** is a pure function of time in [`weighing.js`](src/main/resources/static/assets/weighing.js). A reversal is the same function played backwards. With reduced motion, the page shows the final state at once.
+- **The language** is English until you choose. All sentences are in one file, and a test fails if one of the two languages misses a line.
 
-Open http://localhost:8080. This mode uses an in-memory H2 database with sample data, and prints new random keys to the console at every start. The API documentation is at `/docs`.
+![The book: transfers down, accounts across, and zero in the corner](docs/book.png)
 
 ## The API
 
@@ -99,7 +145,8 @@ flowchart LR
 | `api` | Controllers, input rules and error answers |
 | `security` | Keys and who may call what |
 | `database` | Connection, startup check and the migration step |
-| `demo` | Sample data and the public page |
+| `demo` | Sample data and the figures for the public page |
+| `resources/static` | The public page: plain HTML, CSS and JavaScript modules, without a build step |
 
 ### How events leave the service
 
@@ -136,13 +183,14 @@ Smaller choices:
 | Publishing balances by accident | The public page is off unless `LEDGER_PUBLIC_OVERVIEW` is `true` |
 | Script injection on the page | A strict content security policy, and text is added as text, never as HTML |
 
-There is no rate limit in the service, because a counter in one instance would say little about the others. The public page has a shared cache time of 30 seconds. For a real limit, add a rule in the firewall of the host.
+There is no rate limit in the service, because a counter in one instance would say little about the others. The figures of the public page have a shared cache time of 30 seconds. The page itself may be served from a cache in front of the service while a sleeping instance starts. For a real limit, add a rule in the firewall of the host.
 
 ## Tests
 
 ```bash
 ./mvnw verify                          # compile with warnings as errors, and test
 ./mvnw spotless:check                  # formatting
+node --test src/test/js/page.test.mjs   # page logic and translations (needs Node 24)
 ./scripts/check-vulnerabilities.sh     # every dependency version against osv.dev (needs curl and jq)
 ```
 
@@ -217,4 +265,4 @@ On any other container host, the same image works with the same variables. Set `
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The typefaces Oi and Aleo are under the SIL Open Font License, and their licences are next to the font files.
