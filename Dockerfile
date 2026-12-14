@@ -2,9 +2,9 @@ FROM eclipse-temurin:21.0.13.1_2-jdk-alpine-3.24@sha256:c07bb82e004a166b5d3d63b8
 WORKDIR /build
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
-RUN ./mvnw -q -B dependency:resolve dependency:resolve-plugins
+RUN sh mvnw -q -B dependency:resolve dependency:resolve-plugins
 COPY src src
-RUN ./mvnw -q -B -DskipTests package \
+RUN sh mvnw -q -B -DskipTests package \
  && java -Djarmode=tools -jar target/ledger-service.jar extract --destination /app
 
 FROM eclipse-temurin:21.0.13.1_2-jre-alpine-3.24@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
