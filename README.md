@@ -2,7 +2,7 @@
 
 A double-entry ledger API. It moves money between accounts, never loses a cent, and can prove it.
 
-**Live demo:** LIVE_URL
+**Live demo:** https://ledger-service-kl.vercel.app
 
 This is a personal portfolio project by Carmen Cecilia Leon. It is small on purpose, so that every part can be read in one sitting.
 
