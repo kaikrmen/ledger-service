@@ -29,6 +29,8 @@ jobs:
         run: ./mvnw -B spotless:check
       - name: Compile with warnings as errors, and test on H2
         run: ./mvnw -B verify
+      - name: Page logic and translations
+        run: node --test src/test/js/page.test.mjs
       - name: Known vulnerabilities
         run: ./scripts/check-vulnerabilities.sh
 
