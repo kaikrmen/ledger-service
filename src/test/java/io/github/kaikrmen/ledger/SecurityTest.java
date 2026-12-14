@@ -51,13 +51,22 @@ class SecurityTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"/", "/ledger.js", "/overview", "/openapi.json", "/actuator/health"})
+    @ValueSource(strings = {"/", "/assets/ledger.js", "/robots.txt", "/overview", "/openapi.json", "/actuator/health"})
     void leavesThePublicPartOpen(String path) {
         Answer answer = api.get(path, null);
         assertThat(answer.status()).isEqualTo(200);
         assertThat(answer.raw().headers().firstValue("Content-Security-Policy").orElseThrow())
                 .contains("default-src 'none'")
                 .doesNotContain("unsafe");
+    }
+
+    @Test
+    void letsLinkPreviewsAskForHeadersOnly() {
+        Answer page = api.head("/");
+        assertThat(page.status()).isEqualTo(200);
+        assertThat(page.raw().headers().firstValue("Cache-Control").orElseThrow())
+                .contains("stale-while-revalidate");
+        assertThat(api.head("/api/v1/accounts").status()).isEqualTo(401);
     }
 
     @Test

@@ -13,6 +13,16 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          # A shared cache in front of the service can answer for the page while a sleeping
+          # instance starts, and refresh its copy afterwards. Browsers always ask again.
+          cache-public: true
+          max-age: 0
+          s-max-age: 1h
+          stale-while-revalidate: 7d
 
 server:
   port: ${PORT:8080}

@@ -40,6 +40,10 @@ class Api {
         return send(request(path, key).GET());
     }
 
+    Answer head(String path) {
+        return send(request(path, null).HEAD());
+    }
+
     Answer post(String path, String key, String idempotencyKey, String body) {
         HttpRequest.Builder request = request(path, key)
                 .header("Content-Type", "application/json")

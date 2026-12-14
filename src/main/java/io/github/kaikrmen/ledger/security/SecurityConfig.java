@@ -18,29 +18,33 @@ import org.springframework.web.servlet.HandlerExceptionResolver;
 @EnableConfigurationProperties(ApiKeys.class)
 class SecurityConfig {
 
+    /** The page, its data and the API documentation. Everything else needs a key. */
+    private static final String[] PUBLIC = {
+        "/",
+        "/index.html",
+        "/assets/**",
+        "/favicon.ico",
+        "/robots.txt",
+        "/sitemap.xml",
+        "/overview",
+        "/docs",
+        "/swagger-ui/**",
+        "/openapi.json",
+        "/openapi.json/swagger-config",
+        "/actuator/health"
+    };
+
     private static final String CONTENT_SECURITY_POLICY =
-            "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+            "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
                     + "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
     @Bean
     SecurityFilterChain security(HttpSecurity http, ApiKeys keys, HandlerExceptionResolver handlerExceptionResolver) {
         String writer = Caller.WRITER.name();
         String reader = Caller.READER.name();
-        return http.authorizeHttpRequests(requests -> requests
-                        // The page, its data and the API documentation. Everything else needs a key.
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/",
-                                "/index.html",
-                                "/ledger.css",
-                                "/ledger.js",
-                                "/icon.svg",
-                                "/overview",
-                                "/docs",
-                                "/swagger-ui/**",
-                                "/openapi.json",
-                                "/openapi.json/swagger-config",
-                                "/actuator/health")
+        return http.authorizeHttpRequests(requests -> requests.requestMatchers(HttpMethod.GET, PUBLIC)
+                        .permitAll()
+                        .requestMatchers(HttpMethod.HEAD, PUBLIC)
                         .permitAll()
                         .requestMatchers("/internal/**")
                         .hasAuthority(Caller.CRON.name())
