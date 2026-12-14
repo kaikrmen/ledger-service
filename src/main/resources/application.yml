@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: ledger-service
+  main:
+    banner-mode: "off"
+  jackson:
+    deserialization:
+      # An amount of 10.5 or "10" is an error, not something to round or guess.
+      accept-float-as-int: false
+      fail-on-unknown-properties: true
+    mapper:
+      allow-coercion-of-scalars: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  tomcat:
+    threads:
+      max: 40
+
+management:
+  endpoints:
+    access:
+      default: none
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      access: read-only
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /docs
+  api-docs:
+    path: /openapi.json
+
+logging:
+  level:
+    org.springdoc.core.events: error
+
+# Every start needs a profile: postgres for deployments, demo for a local run in memory.
+ledger:
+  outbox-driver: cron
+  public-overview: false
+  seed-demo: false
+  keys:
+    write: ${LEDGER_WRITE_KEY:}
+    read: ${LEDGER_READ_KEY:}
+    cron: ${CRON_SECRET:}

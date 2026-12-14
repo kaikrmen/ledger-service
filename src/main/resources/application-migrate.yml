@@ -1,0 +1,11 @@
+# One-off deployment step: connects as the schema owner, migrates and exits.
+spring:
+  main:
+    web-application-type: none
+  flyway:
+    locations: classpath:db/migration/common,classpath:db/migration/postgresql
+
+ledger:
+  database-url: ${MIGRATION_DATABASE_URL:}
+  app-db-password: ${APP_DB_PASSWORD:}
+  seed-demo: ${LEDGER_SEED_DEMO:false}

@@ -1,0 +1,9 @@
+# Deployments. The schema is already there: see the migrate profile.
+spring:
+  flyway:
+    enabled: false
+
+ledger:
+  database-url: ${DATABASE_URL:}
+  public-overview: ${LEDGER_PUBLIC_OVERVIEW:false}
+  outbox-driver: ${LEDGER_OUTBOX_DRIVER:cron}

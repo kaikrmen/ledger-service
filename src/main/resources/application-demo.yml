@@ -1,0 +1,15 @@
+# Local quick start: an in-memory database and new random keys at every start.
+spring:
+  datasource:
+    url: jdbc:h2:mem:ledger;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;LOCK_TIMEOUT=10000
+  flyway:
+    locations: classpath:db/migration/common
+
+ledger:
+  outbox-driver: scheduled
+  public-overview: true
+  seed-demo: true
+  keys:
+    write: ${LEDGER_WRITE_KEY:${random.uuid}}
+    read: ${LEDGER_READ_KEY:${random.uuid}}
+    cron: ${CRON_SECRET:${random.uuid}}
