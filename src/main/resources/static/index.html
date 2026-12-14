@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A double-entry ledger API: balanced transfers, immutable history and idempotent requests.">
+    <title>Ledger service</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/ledger.css">
+    <script src="/ledger.js" type="module"></script>
+  </head>
+  <body>
+    <main class="sheet">
+      <header>
+        <h1>Ledger service</h1>
+        <p>
+          The books of a small craft market. Money never appears or disappears here, it only moves
+          between accounts, so every entry on this page adds up to zero.
+        </p>
+        <p class="links">
+          <a href="/docs">API documentation</a>
+          <a href="https://github.com/kaikrmen/ledger-service">Source and design notes</a>
+        </p>
+      </header>
+
+      <p id="state" role="status">Reading the books...</p>
+
+      <div id="books" hidden>
+        <section aria-labelledby="checks-title">
+          <h2 id="checks-title">Proof</h2>
+          <p id="verdict"></p>
+          <dl id="checks"></dl>
+        </section>
+
+        <section aria-labelledby="accounts-title">
+          <h2 id="accounts-title">Accounts</h2>
+          <div id="accounts"></div>
+        </section>
+
+        <section aria-labelledby="transfers-title">
+          <h2 id="transfers-title">Latest transfers</h2>
+          <ol id="transfers"></ol>
+        </section>
+
+        <footer>
+          <p>
+            This page is read only. Writing needs a key.
+            Figures as of <time id="as-of"></time>.
+          </p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
