@@ -3,52 +3,177 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A double-entry ledger API: balanced transfers, immutable history and idempotent requests.">
-    <title>Ledger service</title>
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/ledger.css">
-    <script src="/ledger.js" type="module"></script>
+    <title>Ledger service: a double-entry ledger API that proves its sums</title>
+    <meta name="description" content="A drawn craft market where every sale is weighed. Balanced transfers, append-only history and idempotent requests, built with Java 21, Spring Boot and PostgreSQL.">
+    <link rel="canonical" href="https://ledger-service-kl.vercel.app/">
+    <link rel="alternate" hreflang="en" href="https://ledger-service-kl.vercel.app/">
+    <link rel="alternate" hreflang="es" href="https://ledger-service-kl.vercel.app/?lang=es">
+    <link rel="alternate" hreflang="x-default" href="https://ledger-service-kl.vercel.app/">
+    <meta name="theme-color" content="#ffc22e">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ledger service">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="es_LA">
+    <meta property="og:url" content="https://ledger-service-kl.vercel.app/">
+    <meta property="og:title" content="Ledger service: it adds up to zero">
+    <meta property="og:description" content="A double-entry ledger API, shown as a market where a scale weighs every transfer. Pick a sale and watch it balance.">
+    <meta property="og:image" content="https://ledger-service-kl.vercel.app/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A paper-cut market on a yellow ground. A scale with a smiling face stands level between the stalls of a pig, a hen and a potter.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ledger service: it adds up to zero">
+    <meta name="twitter:description" content="A double-entry ledger API, shown as a market where a scale weighs every transfer.">
+    <meta name="twitter:image" content="https://ledger-service-kl.vercel.app/assets/og.png">
+
+    <link rel="preload" href="/assets/oi.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/ledger.css">
+    <script src="/assets/ledger.js" type="module"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "ledger-service",
+        "description": "A double-entry ledger API with balanced transfers, append-only postings, reversals, idempotency keys and a transactional outbox.",
+        "url": "https://ledger-service-kl.vercel.app/",
+        "codeRepository": "https://github.com/kaikrmen/ledger-service",
+        "programmingLanguage": ["Java", "SQL"],
+        "runtimePlatform": "Java 21",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Carmen Cecilia León",
+          "url": "https://github.com/kaikrmen",
+          "sameAs": ["https://www.linkedin.com/in/krmenkashi"]
+        }
+      }
+    </script>
   </head>
-  <body>
-    <main class="sheet">
-      <header>
-        <h1>Ledger service</h1>
-        <p>
-          The books of a small craft market. Money never appears or disappears here, it only moves
-          between accounts, so every entry on this page adds up to zero.
+  <body data-state="asleep">
+    <header class="masthead">
+      <h1><span data-words="verdictStart">It adds up</span> <span data-words="verdictEnd">to zero</span></h1>
+      <div class="lead">
+        <p data-words="lead">
+          This is the public page of a double-entry ledger API. The stalls are its accounts. Money
+          only ever moves from one to another, so whatever leaves one pan of the scale lands on the
+          other.
         </p>
         <p class="links">
-          <a href="/docs">API documentation</a>
-          <a href="https://github.com/kaikrmen/ledger-service">Source and design notes</a>
+          <a href="/docs" data-words="docs">API documentation</a>
+          <a href="https://github.com/kaikrmen/ledger-service" data-words="source">Source code</a>
         </p>
-      </header>
-
-      <p id="state" role="status">Reading the books...</p>
-
-      <div id="books" hidden>
-        <section aria-labelledby="checks-title">
-          <h2 id="checks-title">Proof</h2>
-          <p id="verdict"></p>
-          <dl id="checks"></dl>
-        </section>
-
-        <section aria-labelledby="accounts-title">
-          <h2 id="accounts-title">Accounts</h2>
-          <div id="accounts"></div>
-        </section>
-
-        <section aria-labelledby="transfers-title">
-          <h2 id="transfers-title">Latest transfers</h2>
-          <ol id="transfers"></ol>
-        </section>
-
-        <footer>
-          <p>
-            This page is read only. Writing needs a key.
-            Figures as of <time id="as-of"></time>.
-          </p>
-        </footer>
       </div>
+    </header>
+
+    <main>
+      <section class="market" id="market" aria-label="The market" data-label="market">
+        <svg class="town" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path fill="#ffd25c" d="M0 220V120h70V86l40-30 40 30v60h60V70h16V40h30v30h40v90h70a44 44 0 0 1 84-20V96l50-36 50 36v64h90V90h20V46l24-30 24 30v44h30v70h60a50 50 0 0 1 98-14v-40l46-34 46 34v60h80V76h90v84h50a42 42 0 0 1 82-12V104l54-38 54 38v56h42v60z"/>
+          <path fill="#f7b01a" d="M0 220v-50h40a46 46 0 0 1 90 0h60v-40l44-30 44 30v50h110a40 40 0 0 1 78 0h90v-60h70v60h160a52 52 0 0 1 102 0h66v-50l48-32 48 32v50h120a40 40 0 0 1 78 0h60v-54h66v54h66v40z"/>
+          <path fill="#ffe08a" d="M204 150h12v16h-12zM236 150h12v16h-12zM574 138h12v16h-12zM600 138h12v16h-12zM912 152h12v16h-12zM944 152h12v16h-12zM1316 142h12v16h-12zM1342 142h12v16h-12z"/>
+        </svg>
+        <svg class="bunting" viewBox="0 0 1440 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path fill="none" stroke="#0f3d33" stroke-width="4" d="M-10 8Q180 72 360 30T720 30Q900 60 1080 30T1450 14"/>
+          <path fill="#e4432b" d="M60 24l46 12-32 40zM390 24l46-2-20 46zM760 38l46 2-26 44zM1150 32l46 2-28 44z"/>
+          <path fill="#fff" d="M150 43l48 4-28 44zM500 24l46 6-30 40zM860 38l46-4-18 46zM1250 34l46-6-14 48z"/>
+          <path fill="#1f7a49" d="M240 46l46-8-14 48zM620 32l46 4-28 42zM960 32l46-4-18 46zM1340 22l44-12-8 48z"/>
+        </svg>
+
+        <div class="signs">
+          <div class="languages sign" role="group" aria-label="Language" data-label="language" id="languages">
+            <button type="button" lang="en" aria-pressed="true">English</button>
+            <button type="button" lang="es" aria-pressed="false">Español</button>
+          </div>
+          <div class="currencies" role="group" aria-label="Currency" data-label="currency" id="currencies"></div>
+        </div>
+        <ul class="stalls left" id="stalls-left"></ul>
+
+        <svg class="scale" id="scale" viewBox="-54 0 868 600" role="img" aria-labelledby="scale-title">
+          <title id="scale-title" data-words="scale">A balance scale with a face. It looks at the heavier pan and smiles when both weigh the same.</title>
+          <path fill="#b97e10" opacity=".55" d="M170 590h400l-30 10H140z"/>
+
+          <g id="beam">
+            <path fill="#8f1f10" d="M74 150q150-40 298-40t304 34v14q-150-18-304-18T74 166z"/>
+            <path fill="#e4432b" d="M80 146q146-40 300-40t300 40v8q-150-20-300-20T80 154z"/>
+            <path fill="#0f3d33" d="M84 138a12 12 0 1 0 .1 0zM676 138a12 12 0 1 0 .1 0z"/>
+          </g>
+
+          <path fill="#0a2b24" d="M344 120h44v380h-44z"/>
+          <path fill="#17564a" d="M356 120h48v380h-48z"/>
+          <path fill="#0a2b24" d="M214 500h320l26 92H186z"/>
+          <path fill="#17564a" d="M232 500h310l24 92H218z"/>
+          <path fill="#fff" d="M250 516h268l12 60H240z"/>
+          <text id="difference" class="difference" x="386" y="565" text-anchor="middle"></text>
+
+          <g id="face">
+            <path fill="#0a2b24" opacity=".4" d="M368 26a96 96 0 1 0 .1 0z"/>
+            <path fill="#8f1f10" d="M374 18a96 96 0 1 0 .1 0z"/>
+            <path fill="#e4432b" d="M380 16a94 94 0 1 0 .1 0z"/>
+            <path fill="#fff" d="M380 30a80 80 0 1 0 .1 0z"/>
+            <path fill="#0f3d33" d="M378 34h4v14h-4zM318 58l3-3 9 10-3 3zM442 58l-3-3-9 10 3 3zM306 108h14v4h-14zM440 108h14v4h-14z"/>
+            <path fill="#e4432b" opacity=".35" d="M330 128a12 8 0 1 0 .1 0zM430 128a12 8 0 1 0 .1 0z"/>
+            <path fill="#0f3d33" d="M352 82a15 17 0 1 0 .1 0zM408 82a15 17 0 1 0 .1 0z"/>
+            <path fill="#fff" id="pupils" d="M352 92a7 8 0 1 0 .1 0zM408 92a7 8 0 1 0 .1 0z"/>
+            <g class="asleep">
+              <path fill="#fff" d="M334 80h38v42h-38zM390 80h38v42h-38z"/>
+              <path fill="none" stroke="#0f3d33" stroke-width="6" stroke-linecap="round" d="M338 98q14 12 28 0M394 98q14 12 28 0"/>
+              <path class="snore" fill="none" stroke="#0f3d33" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M484 34h20l-20 22h20M520 -6h28l-28 30h28"/>
+            </g>
+            <path class="mouth calm" fill="none" stroke="#0f3d33" stroke-width="8" stroke-linecap="round" d="M350 140q30 30 60 0"/>
+            <path class="mouth worried" fill="none" stroke="#0f3d33" stroke-width="8" stroke-linecap="round" d="M362 152q18-14 36 0"/>
+            <g id="needle">
+              <path fill="#e4432b" d="M374 112l6-60 6 60z"/>
+              <path fill="#8f1f10" d="M374 112l6-60v60z"/>
+              <path fill="#0f3d33" d="M380 104a9 9 0 1 0 .1 0z"/>
+            </g>
+          </g>
+
+          <g id="pan-left" transform="translate(84 150)">
+            <path fill="none" stroke="#0f3d33" stroke-width="4" d="M0 0L-104 240M0 0L104 240"/>
+            <g id="weights-left"></g>
+            <path fill="#8f1f10" d="M-126 240h248q-10 44-124 44T-126 240z"/>
+            <path fill="#e4432b" d="M-116 240h240q-12 38-116 38-100 0-124-38z"/>
+            <path fill="#0f3d33" d="M-130 234h260v10h-260z"/>
+          </g>
+          <g id="pan-right" transform="translate(676 150)">
+            <path fill="none" stroke="#0f3d33" stroke-width="4" d="M0 0L-104 240M0 0L104 240"/>
+            <g id="weights-right"></g>
+            <path fill="#8f1f10" d="M-126 240h248q-10 44-124 44T-126 240z"/>
+            <path fill="#e4432b" d="M-116 240h240q-12 38-116 38-100 0-124-38z"/>
+            <path fill="#0f3d33" d="M-130 234h260v10h-260z"/>
+          </g>
+        </svg>
+
+        <ul class="stalls right" id="stalls-right"></ul>
+        <div id="tags" aria-hidden="true"></div>
+        <div class="caption">
+          <p id="caption" role="status" data-words="asleep">The service sleeps when nobody visits. It is waking up, which takes about five seconds.</p>
+          <button type="button" id="weigh-all" data-words="weighAll" hidden>Weigh the whole market</button>
+        </div>
+      </section>
+
+      <section class="book" id="book" aria-labelledby="book-title" hidden>
+        <h2 id="book-title" data-words="book">The book</h2>
+        <p data-words="bookIntro">
+          Each transfer adds up to zero from left to right. Each account adds up to its balance from
+          top to bottom. Press one to put it on the scale.
+        </p>
+        <div class="page" id="page" role="region" aria-label="Transfers by account" data-label="byAccount" tabindex="0"></div>
+        <ul class="facts" id="facts"></ul>
+      </section>
     </main>
+
+    <footer>
+      <p data-words="madeBy">Made by Carmen Cecilia León</p>
+      <ul>
+        <li><a href="https://github.com/kaikrmen">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/krmenkashi">LinkedIn</a></li>
+        <li><a href="https://github.com/kaikrmen/ledger-service" data-words="sourceOfThis">Source code of this project</a></li>
+      </ul>
+    </footer>
   </body>
 </html>

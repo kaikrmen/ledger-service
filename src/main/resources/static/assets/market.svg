@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Cut paper: no outlines, light from the upper right, every layer throws a shadow to the lower left. -->
+
+  <symbol id="stall-back" viewBox="0 0 240 350">
+    <path fill="#b97e10" opacity=".55" d="M4 340h212l16 10H0z"/>
+    <path fill="#0f3d33" d="M22 60h196v200H22z"/>
+    <path fill="#0a2b24" d="M22 60h30v200H22z"/>
+    <path fill="#17564a" d="M190 60h28v200h-28z"/>
+  </symbol>
+
+  <symbol id="stall-front" viewBox="0 0 240 350">
+    <path fill="#8a4b16" d="M12 246h216v94H12z"/>
+    <path fill="#b5651d" d="M22 246h206v94H22z"/>
+    <path fill="#c97a2b" d="M22 246h206v12H22z"/>
+    <path fill="#e9a04e" d="M6 238h230v13H6z"/>
+    <path fill="#8a4b16" d="M14 66h10v180H14zM216 66h10v180h-10z"/>
+    <path fill="#0f3d33" opacity=".35" d="M12 84h206v14q-13 18-26 0-13 18-26 0-13 18-26 0-13 18-26 0-13 18-26 0-13 18-26 0-13 18-26 0-13 18-24 0z"/>
+    <path fill="currentColor" d="M34 18h172l28 62H6z"/>
+    <path fill="#fff" d="M58.600 18h24.600l-11.700 62H38.600zM107.700 18h24.600l3.500 62H103zM156.800 18h24.600l20 62h-32.900z"/>
+    <path fill="currentColor" d="M6 80h32.600v12q-16 20-32.600 0zM71.500 80H103v12q-16 20-31.500 0zM135.800 80h32.700v12q-16 20-32.700 0zM201.400 80H234v12q-16 20-32.600 0z"/>
+    <path fill="#fff" d="M38.600 80h32.900v12q-16 20-32.900 0zM103 80h32.800v12q-16 20-32.800 0zM168.500 80h32.900v12q-16 20-32.900 0z"/>
+    <path fill="#0f3d33" opacity=".16" d="M34 18h24L30 80v22q-14 4-24-10V80z"/>
+    <path fill="#fff" opacity=".28" d="M34 18h172l3 7H31z"/>
+  </symbol>
+
+  <!-- The bank is a pig, as it should be. -->
+  <symbol id="goods-bank" viewBox="0 0 240 350">
+    <g transform="translate(0 40)">
+      <path fill="#e0688f" d="M62 206q-6-52 40-58h44q44 6 40 58z"/>
+      <path fill="#17564a" d="M78 206q-2-46 30-52l16 20 16-20q32 6 30 52z"/>
+      <path fill="#fff" d="M108 154l16 34 16-34z"/>
+      <path fill="#e4432b" d="M118 166h12l5 34-11 8-11-8z"/>
+      <path fill="#e0688f" d="M72 118q0-34 52-34t52 34q0 40-52 42-52-2-52-42z"/>
+      <path fill="#ff9db8" d="M80 116q2-32 48-32 48 2 48 34 0 36-50 38-46-2-46-40z"/>
+      <path fill="#e0688f" d="M78 102l-8-26 28 12zM168 100l10-24-28 12z"/>
+      <path fill="#0f3d33" d="M84 88q0-6 40-6t40 6l-2 6H86zM96 84V62q0-4 28-4t28 4v22z"/>
+      <path fill="#e4432b" d="M96 74h56v8H96z"/>
+      <path fill="#f06c95" d="M98 130q0-14 26-14t26 14-26 16-26-16z"/>
+      <path fill="#a63a60" d="M112 126h6v10h-6zM130 126h6v10h-6z"/>
+      <path fill="#0f3d33" d="M96 104a5 6 0 1 0 .1 0zM152 104a5 6 0 1 0 .1 0z"/>
+      <path fill="none" stroke="#ffc22e" stroke-width="4" d="M152 97a13 13 0 1 1-.1 0M163 118l8 30"/>
+      <path fill="#c98a10" d="M188 198h30v8h-30zM190 188h28v8h-28zM187 178h30v8h-30z"/>
+      <path fill="#ffd85e" d="M194 198h24v5h-24zM196 188h22v5h-22zM193 178h24v5h-24z"/>
+      <path fill="#e0688f" d="M172 196q16-12 26 0l-4 10h-22z"/>
+    </g>
+  </symbol>
+
+  <symbol id="goods-buyers" viewBox="0 0 240 350">
+    <g transform="translate(0 40)">
+      <path fill="#d98c2b" d="M150 206L196 66q8-10 16-2 6 6 0 16L176 206z"/>
+      <path fill="#f3b55a" d="M164 206L202 66q8-4 12 4 2 4-2 10L180 206z"/>
+      <path fill="#c97a2b" d="M183 108l20 8-3 7-20-8zM176 134l20 8-3 7-20-8zM168 160l20 8-3 7-20-8z"/>
+      <path fill="#1f7a49" d="M60 150q-26-30-20-62 22 10 30 44 0-38 22-52 12 26-6 70z"/>
+      <path fill="#2e9e62" d="M74 150q-4-40 20-64 14 26-4 66zM52 100q14 14 20 44z"/>
+      <path fill="#fff" d="M66 148h24v40H66z"/>
+      <path fill="#c62f1a" d="M92 152a24 22 0 1 1 48 0v20H92z"/>
+      <path fill="#e4432b" d="M98 150a22 20 0 1 1 42 2v18H98z"/>
+      <path fill="#1f7a49" d="M116 134l-12-8 14 2 4-10 2 10 14-2-12 8z"/>
+      <path fill="#e8761c" d="M132 160l20-34q12 2 10 14l-14 34z"/>
+      <path fill="#2e9e62" d="M150 130q0-18 12-24 2 14-2 24 10-12 20-8-4 14-18 16z"/>
+      <path fill="#8a4b16" d="M44 162h134l-12 44H56z"/>
+      <path fill="#c97a2b" d="M58 162h124l-12 44H66z"/>
+      <path fill="#8a4b16" d="M66 172h14v8H66zM94 172h14v8H94zM122 172h14v8h-14zM150 172h14v8h-14zM80 186h14v8H80zM108 186h14v8h-14zM136 186h14v8h-14z"/>
+      <path fill="#e9a04e" d="M42 156h142v10H42z"/>
+    </g>
+  </symbol>
+
+  <!-- The hen takes her ten per cent, one small egg at a time. -->
+  <symbol id="goods-fees" viewBox="0 0 240 350">
+    <g transform="translate(0 40)">
+      <path fill="#8a4b16" d="M46 180h148l-14 26H60z"/>
+      <path fill="#ffd85e" d="M44 178l20-8 12 6 16-8 14 8 18-8 16 8 18-8 14 8 24-4-6 14H52z"/>
+      <path fill="#d9e6df" d="M62 148q-8-30 14-52 6 18 22 22 2-40 30-46 30-2 34 28 4 26 14 44 4 34-50 36-56 0-64-32z"/>
+      <path fill="#fff" d="M78 142q-4-22 4-38 10 20 24 20 0-40 26-48 26 0 30 26 4 26 12 42 2 28-46 30-44-2-50-32z"/>
+      <path fill="#c62f1a" d="M116 76q-6-16 6-18 2-12 14-8 10-8 16 4 10 4 2 20z"/>
+      <path fill="#e4432b" d="M124 76q-4-12 6-14 2-10 12-6 8-4 10 6 8 4 2 14zM152 106q12 2 10 14-6 6-12-2z"/>
+      <path fill="#ffc22e" d="M160 88l22 8-22 8z"/>
+      <path fill="#d98c10" d="M160 96h22l-22 8z"/>
+      <path fill="#0f3d33" d="M146 86a5 5 0 1 0 .1 0z"/>
+      <path fill="#b9cdc3" d="M88 138q20 18 44 4-6 22-24 22t-20-26z"/>
+      <path fill="#d98c10" d="M166 184a11 13 0 1 0 .1 0zM190 186a10 11 0 1 0 .1 0zM58 188a10 11 0 1 0 .1 0z"/>
+      <path fill="#ffd85e" d="M169 184a8 10 0 1 0 .1 0zM192 187a7 8 0 1 0 .1 0zM60 189a7 8 0 1 0 .1 0z"/>
+    </g>
+  </symbol>
+
+  <symbol id="goods-pottery" viewBox="0 0 240 350">
+    <g transform="translate(0 40)">
+      <path fill="#1c4fb5" d="M36 206q-14-40 8-64V126h44v16q22 24 8 64z"/>
+      <path fill="#2f6fe0" d="M48 206q-12-40 10-64v-16h30v16q22 24 8 64z"/>
+      <path fill="#1c4fb5" d="M40 118h52v10H40z"/>
+      <path fill="#fff" d="M44 154h50v6H42z"/>
+      <path fill="#0f3d33" d="M60 174q5 5 10 0v3q-5 5-10 0zM80 174q5 5 10 0v3q-5 5-10 0zM70 188h10v4H70z"/>
+      <path fill="#b23a1c" d="M104 206q-10-30 4-44l-4-40q22-10 40 0l-4 40q16 14 6 44z"/>
+      <path fill="#e2603a" d="M114 206q-10-30 4-44l-2-42q18-6 28 2l-4 40q16 14 6 44z"/>
+      <path fill="#0f3d33" d="M122 176a4 5 0 1 0 .1 0zM140 176a4 5 0 1 0 .1 0zM126 190q6 7 12 0z"/>
+      <path fill="#1f7a49" d="M122 120q-18-28-8-50 14 14 14 44 0-32 18-40 8 26-12 48z"/>
+      <path fill="#d3ddd8" d="M156 206q-14-16-8-36h54q8 20-8 36z"/>
+      <path fill="#fff" d="M166 206q-14-16-8-36h44q8 20-8 36z"/>
+      <path fill="#d3ddd8" d="M148 162h56v8h-56z"/>
+      <path fill="none" stroke="#fff" stroke-width="7" d="M200 178q18-2 14 12t-20 8"/>
+      <path fill="#0f3d33" d="M170 182a4 5 0 1 0 .1 0zM188 182a4 5 0 1 0 .1 0zM175 192h8v4h-8z"/>
+      <path fill="#e4432b" d="M162 196a4 3 0 1 0 .1 0zM196 196a4 3 0 1 0 .1 0z"/>
+    </g>
+  </symbol>
+
+  <symbol id="goods-prints" viewBox="0 0 240 350">
+    <g transform="translate(0 40)">
+      <path fill="#e9a04e" d="M22 112h196v5H22z"/>
+      <path fill="#0a2b24" d="M28 120h54v70H28zM90 120h60v78H90zM158 120h54v70h-54z"/>
+      <path fill="#fff" d="M36 116h52v68H36zM98 116h60v76H98zM166 116h48v68h-48z"/>
+      <path fill="#e4432b" d="M62 124a16 16 0 1 0 .1 0z"/>
+      <path fill="#0f3d33" d="M40 164q12-10 22 0t22 0v16H40z"/>
+      <path fill="#fff" d="M44 172q10-6 18 0t18 0v3q-10 6-18 0t-18 0z"/>
+      <path fill="#2f6fe0" d="M104 152q18-24 38-6l12-12v34l-12-12q-20 18-38-4z"/>
+      <path fill="#fff" d="M114 148a3.500 3.500 0 1 0 .1 0zM124 144q6 8 0 16h4q6-8 0-16zM134 144q5 8 0 14h4q5-7 0-14z"/>
+      <path fill="#2f6fe0" d="M104 176h48v3h-48zM110 183h36v3h-36z"/>
+      <path fill="#1f7a49" d="M188 172V146q-14-2-14-16 14 0 14 12 2-16 16-16 0 16-13 18v28z"/>
+      <path fill="#c62f1a" d="M56 108h8v14h-8zM124 108h8v14h-8zM186 108h8v14h-8z"/>
+    </g>
+  </symbol>
+
+  <symbol id="goods-jp-bank" viewBox="0 0 240 350">
+    <g transform="translate(0 40)">
+      <path fill="#d3ddd8" d="M66 206q-8-46 30-56h48q36 12 30 56z"/>
+      <path fill="#fff" d="M80 206q-8-46 30-56h34q34 12 30 56z"/>
+      <path fill="#d3ddd8" d="M70 116q0-34 50-34t52 34-52 40-50-40z"/>
+      <path fill="#d3ddd8" d="M74 102l-2-38 32 20z"/>
+      <path fill="#fff" d="M80 114q0-30 46-30t46 32-46 36-46-38zM140 84l30-20v36z"/>
+      <path fill="#e4432b" d="M80 92l-2-18 16 10zM150 84l14-10v18zM92 152h66v10H92z"/>
+      <path fill="#0f3d33" d="M96 112q9-9 18 0v4q-9-7-18 0zM136 112q9-9 18 0v4q-9-7-18 0zM120 124h10l-5 6zM112 134q7 6 13 0 6 6 13 0v4q-7 6-13 1-6 5-13-1z"/>
+      <path fill="#ffc22e" d="M118 162a9 9 0 1 1 14 0l-7 8z"/>
+      <path fill="#d3ddd8" d="M166 196V110q0-16 15-16t15 16v86z"/>
+      <path fill="#fff" d="M172 196V110q2-16 14-14 12 2 10 14v86z"/>
+      <path fill="#ff9db8" d="M178 104h14v10h-14z"/>
+      <path fill="#c98a10" d="M98 172h50v34H98z"/>
+      <path fill="#ffd85e" d="M104 172h44v34h-44z"/>
+      <path fill="#c98a10" d="M122 180h8v18h-8z"/>
+    </g>
+  </symbol>
+
+  <symbol id="goods-jp-buyers" viewBox="0 0 240 350">
+    <g transform="translate(0 40)">
+      <path fill="#d3ddd8" d="M162 206l8-92q12-8 22 0l12 92z"/>
+      <path fill="#fff" d="M170 206l6-92q10-6 16 0l12 92z"/>
+      <path fill="#1f7a49" d="M180 114q-20-20-12-44 14 10 14 34 2-26 18-34 8 22-10 44z"/>
+      <path fill="#1c4fb5" d="M34 206q-6-52 44-62l16-18 16 18q48 10 44 62z"/>
+      <path fill="#2f6fe0" d="M48 206q-6-50 40-60l10-18 12 16q48 10 44 62z"/>
+      <path fill="#1c4fb5" d="M86 130q-34 2-36-22 24-8 44 14 20-22 44-14-2 24-36 22z"/>
+      <path fill="#2f6fe0" d="M94 128q2-22 42-18-4 18-34 18z"/>
+      <path fill="#fff" d="M66 168a5 5 0 1 0 .1 0zM92 158a5 5 0 1 0 .1 0zM120 164a5 5 0 1 0 .1 0zM78 188a5 5 0 1 0 .1 0zM106 184a5 5 0 1 0 .1 0zM134 188a5 5 0 1 0 .1 0z"/>
+    </g>
+  </symbol>
+
+  <symbol id="goods-jp-seller" viewBox="0 0 240 350">
+    <g transform="translate(0 40)">
+      <path fill="#e9a04e" d="M22 106h196v5H22z"/>
+      <path fill="#c62f1a" d="M62 118a34 32 0 1 0 .1 0z"/>
+      <path fill="#e4432b" d="M67 118a30 32 0 1 0 .1 0z"/>
+      <path fill="#c62f1a" d="M34 136h62v3H34zM30 150h68v3H30zM34 164h62v3H34z"/>
+      <path fill="#0f3d33" d="M50 110h26v9H50zM50 180h26v8H50z"/>
+      <path fill="#d98c10" d="M128 112a32 38 0 1 0 .1 0z"/>
+      <path fill="#ffd85e" d="M133 112a28 38 0 1 0 .1 0z"/>
+      <path fill="#0f3d33" d="M116 108h26v8h-26zM116 184h26v8h-26zM120 144a4 5 0 1 0 .1 0zM142 144a4 5 0 1 0 .1 0zM122 160q8 9 18 0z"/>
+      <path fill="#e4432b" d="M112 158a4 3 0 1 0 .1 0zM151 158a4 3 0 1 0 .1 0z"/>
+      <path fill="#d3ddd8" d="M188 122a26 28 0 1 0 .1 0z"/>
+      <path fill="#fff" d="M192 122a22 28 0 1 0 .1 0z"/>
+      <path fill="#d3ddd8" d="M166 138h46v3h-46zM164 150h50v3h-50zM167 162h44v3h-44z"/>
+      <path fill="#0f3d33" d="M178 114h22v9h-22zM178 176h22v8h-22z"/>
+    </g>
+  </symbol>
+
+  <symbol id="goods-other" viewBox="0 0 240 350">
+    <g transform="translate(0 40)">
+      <path fill="#c62f1a" d="M58 160a20 20 0 1 0 .1 0zM98 154a20 20 0 1 0 .1 0zM140 158a20 20 0 1 0 .1 0zM180 160a20 20 0 1 0 .1 0z"/>
+      <path fill="#e4432b" d="M62 160a17 18 0 1 0 .1 0zM102 154a17 18 0 1 0 .1 0zM144 158a17 18 0 1 0 .1 0zM184 160a17 18 0 1 0 .1 0z"/>
+      <path fill="#1f7a49" d="M62 162q2-14 14-14-2 12-14 14zM102 156q2-14 14-14-2 12-14 14zM144 160q2-14 14-14-2 12-14 14zM184 162q2-14 14-14-2 12-14 14z"/>
+      <path fill="#8a4b16" d="M34 180h172v26H34z"/>
+      <path fill="#c97a2b" d="M42 180h164v26H42z"/>
+      <path fill="#8a4b16" d="M42 191h164v4H42z"/>
+    </g>
+  </symbol>
+</svg>
